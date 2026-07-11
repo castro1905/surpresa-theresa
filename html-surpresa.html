@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para o Amor da Minha Vida ❤️</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        overflow:hidden;
+        font-family:Arial, sans-serif;
+    }
+
+    body{
+        background:linear-gradient(135deg,#ff4b7d,#ff99c8,#ffd6e7);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        color:white;
+        text-align:center;
+    }
+
+    h1{
+        font-size:50px;
+        text-shadow:2px 2px 10px #000;
+        animation:pulse 2s infinite;
+    }
+
+    p{
+        font-size:25px;
+        margin-top:20px;
+    }
+
+    @keyframes pulse{
+        0%{transform:scale(1);}
+        50%{transform:scale(1.08);}
+        100%{transform:scale(1);}
+    }
+
+    .heart{
+        position:absolute;
+        color:#ff003c;
+        animation:fall linear forwards;
+    }
+
+    @keyframes fall{
+        from{
+            transform:translateY(-10vh);
+            opacity:1;
+        }
+        to{
+            transform:translateY(110vh);
+            opacity:0;
+        }
+    }
+
+    button{
+        margin-top:30px;
+        padding:15px 35px;
+        font-size:20px;
+        border:none;
+        border-radius:30px;
+        background:white;
+        color:#ff2d55;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    button:hover{
+        transform:scale(1.1);
+    }
+</style>
+
+</head>
+<body>
+
+<div>
+    <h1>❤️ Theresa Raquel ❤️</h1>
+
+    <p id="texto">
+        Você é o motivo dos meus melhores sorrisos.
+    </p>
+
+    <button onclick="mensagem()">
+        Clique Aqui 💖
+    </button>
+</div>
+
+<script>
+
+const mensagens = [
+"Eu te amo infinitamente! ❤️",
+"Você ilumina todos os meus dias. ☀️",
+"Meu coração sempre será seu. 💕",
+"Cada segundo ao seu lado vale uma vida inteira. ❤️",
+"Você é a melhor parte da minha história. 💖",
+"Se eu pudesse escolher novamente, escolheria você mil vezes. 💞",
+"Você é meu sonho realizado. 🌹",
+"Para sempre eu e você. ❤️"
+];
+
+function mensagem(){
+    const aleatoria = mensagens[Math.floor(Math.random()*mensagens.length)];
+    document.getElementById("texto").innerHTML = aleatoria;
+}
+
+function criarCoracao(){
+
+    const heart=document.createElement("div");
+
+    heart.className="heart";
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(20+Math.random()*40)+"px";
+
+    heart.style.animationDuration=(3+Math.random()*4)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },7000);
+
+}
+
+setInterval(criarCoracao,180);
+
+</script>
+
+</body>
+</html>
